@@ -10,14 +10,14 @@
 #' @export
 wnba_plot_stats_trend <- function(data, x, y) {
 
-  ggplot2::ggplot(data, aes(x = x, y = y)) +
+  ggplot2::ggplot(data, ggplot2::aes(x = x, y = y)) +
 
-    scale_x_continuous(breaks = 2016:2026) +
+    ggplot2::scale_x_continuous(breaks = 2016:2026) +
 
-    geom_line(color = "black", linewidth = 1.2) +
+    ggplot2::geom_line(color = "black", linewidth = 1.2) +
 
-    geom_point(color = "blue", fill = "green", shape = 21, size = 3.5) +
+    ggplot2::geom_point(color = "blue", fill = "green", shape = 21, size = 3.5) +
 
-    theme_minimal(base_size = 13)
+    ggplot2::theme_minimal(base_size = 13)
 
 }

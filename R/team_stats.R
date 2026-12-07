@@ -2,7 +2,7 @@
 #' @description
 #' `wnba_team_stats()` returns team statistics from the [WNBA_stats] dataset
 #' for a single season, for either the regular season or the playoffs.
-#' @param season A four-digit year from 2010 to 2026 (e.g., 2024).
+#' @param season A four-digit year from 2001 to 2026 (e.g., 2024).
 #' @param season_type Either "Regular" or "Playoffs". Defaults to "Regular".
 #' @returns A data frame with one row per team and the same 39 columns as
 #'   [WNBA_stats]. See [WNBA_stats] for a description of each column.
