@@ -16,7 +16,7 @@ You can install the development version of WNBAstats from
 
 ``` r
 # install.packages("pak")
-pak::pak("KateHackney/SDS270_Final")
+pak::pak("KateHackney/WNBAstats")
 ```
 
 ## Example
