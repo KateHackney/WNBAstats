@@ -5,6 +5,7 @@
 #' same `team_id` across relocations, so franchises can be followed over time.
 #' @param seasons A vector of four-digit years from 2001 to 2026.
 #'   Defaults to 2001:2026.
+#' @importFrom dplyr filter select left_join mutate
 #' @returns A data frame with one row per team-season. It has the regular
 #'   season columns from [WNBA_stats] (without `id` and `season_type`), plus
 #'   `po_w` and `po_l`, the team's playoff wins and losses (0 if it missed

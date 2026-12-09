@@ -17,6 +17,7 @@
 #' # Three-point attempts
 #' wnba_z_score(panel, "fg3a")
 #'@importFrom rlang .data :=
+#'@importFrom dplyr group_by mutate ungroup
 #' @export
 wnba_z_score <- function(panel, stat) {
   panel |>
