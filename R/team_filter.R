@@ -12,8 +12,9 @@
 #'
 #' # Playoff team stats for 2024
 #' wnba_team_stats(2024, "Playoffs")
+#' @importFrom dplyr filter
+#' @importFrom rlang .env
 #' @export
-wnba_team_stats <- function(season, season_type = "Regular") {
-  data <- WNBAstats::WNBA_stats
-  data[data$year == season & data$season_type == season_type, ]
+team_filter <- function(yr, season = "Regular") {
+  dplyr::filter(WNBA_stats, year == yr, season_type == season)
 }

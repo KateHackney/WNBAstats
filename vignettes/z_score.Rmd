@@ -1,0 +1,16 @@
+---
+title: "z_score"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{z_score}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+  collapse: true
+  comment: '#>' 
+---
+
+```{r setup}
+library(WNBAstats)
+```
