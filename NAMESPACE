@@ -9,7 +9,12 @@ export(wnba_z_score)
 importFrom(dplyr,
   filter,
   first,
-  summarise
+  group_by,
+  left_join,
+  mutate,
+  select,
+  summarise,
+  ungroup
 )
 importFrom(ggplot2,ggplot)
 importFrom(rlang,
