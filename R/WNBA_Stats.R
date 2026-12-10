@@ -1,4 +1,4 @@
-#' WNBA team statistics, 2010-2026
+#' WNBA team statistics, 2001-2026
 #'
 #' Team statistics for the WNBA from the 2010 through 2026 seasons,
 #' including win-loss records, shooting, rebounding, and other box score
