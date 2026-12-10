@@ -2,16 +2,9 @@
 title: "z_score"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{z_score}
+  %\VignetteIndexEntry{house}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
-knitr:
-  opts_chunk:
-  collapse: true
-  comment: '#>' 
----
-
-=======
 ---
 
 ```{r, include = FALSE}
@@ -21,7 +14,23 @@ knitr::opts_chunk$set(
 )
 ```
 
->>>>>>> 52891a17a2b48c1c4cc21741538693a026d8e9a6
-```{r setup}
+## Setup
+
+```{r eval = FALSE}
+devtools::install()
+#DO WE NEED THIS?
+```
+
+```{r setup, message = FALSE, warning = FALSE}
 library(WNBAstats)
+library(dplyr)
+#library(rlang)?
+```
+
+## Function Usage Example
+
+This example uses a [NAME PANEL] panel dataset created by the panel function from the `WNBA_stats` dataset to create a new column for the z-score of [ADD CHOOSEN STAT].
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+#ADD EXAMPLES
 ```

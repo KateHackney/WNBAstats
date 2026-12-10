@@ -1,0 +1,36 @@
+---
+title: "franchise_filter"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{house}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r eval = FALSE}
+devtools::install()
+#DO WE NEED THIS?
+```
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+#library(rlang)?
+```
+
+## Function Usage Example
+
+This example uses the `WNBAstats` dataset to filter the observations to [ADD year] in order to complete a data analysis on that year.
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+#ADD EXAMPLES
+```

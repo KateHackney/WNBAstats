@@ -4,10 +4,10 @@
 \alias{season_filter}
 \title{Get WNBA team statistics for one season}
 \usage{
-season_filter(season, season_type = "Regular")
+season_filter(year, season_type = "Regular")
 }
 \arguments{
-\item{season}{A four-digit year from 2001 to 2026 (e.g., 2024).}
+\item{year}{A four-digit year from 2001 to 2026 (e.g., 2024).}
 
 \item{season_type}{Either "Regular" or "Playoffs". Defaults to "Regular".}
 }
@@ -15,10 +15,10 @@ season_filter(season, season_type = "Regular")
 A data frame with one row per team.
 }
 \description{
-\code{team_filter()} returns team statistics from the \link{WNBA_stats} dataset
-for a single season, for either the regular season or the playoffs.
+\code{season_filter()} returns team statistics from the \link{WNBA_stats} dataset
+for a single year, for either the regular season or the playoffs.
 }
 \examples{
-team_filter(2024)
-team_filter(2024, "Playoffs")
+season_filter(2024)
+season_filter(2024, "Playoffs")
 }

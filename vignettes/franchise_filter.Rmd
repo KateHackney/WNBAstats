@@ -18,6 +18,7 @@ knitr::opts_chunk$set(
 
 ```{r eval = FALSE}
 devtools::install()
+#DO WE NEED THIS?
 ```
 
 ```{r setup, message = FALSE, warning = FALSE}
@@ -28,8 +29,8 @@ library(dplyr)
 
 ## Function Usage Example
 
-This example uses the `WNBAstats` dataset to filter the obervsations to.
+This example uses the `WNBAstats` dataset to filter the observations to [ADD FRANCHISE] in order to complete a data analysis on that franchise.
 
 ```{r, message = FALSE, warning = FALSE, out.width = "70%"}
-
+#ADD EXAMPLE
 ```
