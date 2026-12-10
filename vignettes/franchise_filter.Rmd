@@ -1,8 +1,8 @@
 ---
-title: "team_stats"
+title: "franchise_filter"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{team_stats}
+  %\VignetteIndexEntry{franchise_filter}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

@@ -11,6 +11,17 @@ knitr:
   comment: '#>' 
 ---
 
+=======
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+>>>>>>> 52891a17a2b48c1c4cc21741538693a026d8e9a6
 ```{r setup}
 library(WNBAstats)
 ```
