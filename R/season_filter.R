@@ -9,9 +9,9 @@
 #' season_filter(2024)
 #' season_filter(2024, "Playoffs")
 #' @importFrom dplyr filter
-#' @importFrom rlang .env
+#' @importFrom rlang .env .data
 #' @export
-season_filter <- function(year, season_type = "Regular") {
-  filter(WNBA_stats, year == year, season_type == .env$season_type)
-}
 
+season_filter <- function(year, season_type = "Regular") {
+  filter(WNBA_stats, .data$year == .env$year, .data$season_type == .env$season_type)
+}
