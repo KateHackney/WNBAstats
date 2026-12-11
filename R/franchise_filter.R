@@ -16,6 +16,13 @@
 #' @importFrom dplyr filter
 #' @importFrom rlang .env .data
 #' @export
+
 franchise_filter <- function(team_id, season_type = NULL) {
-  filter(WNBA_stats, .data$team_id == .env$team_id, season_type == .env$season_type)
+  out <- filter(WNBA_stats, .data$team_id == .env$team_id)
+
+  if (!is.null(season_type)) {
+    out <- filter(out, .data$season_type == .env$season_type)
+  }
+
+  return(out)
 }

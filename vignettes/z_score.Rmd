@@ -2,7 +2,7 @@
 title: "z_score"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{house}
+  %\VignetteIndexEntry{z_score}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

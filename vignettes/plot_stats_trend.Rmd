@@ -1,8 +1,8 @@
 ---
-title: "plot_stat trend"
+title: "plot_trend"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{house}
+  %\VignetteIndexEntry{plot stats trend}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

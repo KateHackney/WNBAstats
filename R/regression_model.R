@@ -1,10 +1,10 @@
 #' @title Fit a multiple regression on team-season data
 #' @description
-#' `wnba_regression()` fits a multiple regression of a team outcome on the
+#' `regression_model()` fits a multiple regression of a team outcome on the
 #' explanatory variables you choose. All variables are standardized, so the
 #' coefficients can be compared directly. You can also include team as a
 #' factor, which compares each franchise against its own average.
-#' @param panel A team-season data frame from [wnba_team_panel()].
+#' @param panel A team-season data frame from [panel()].
 #' @param ... Explanatory variable names, in quotes (e.g., "efg_pct", "tov").
 #' @param response The outcome variable, in quotes. Defaults to "win_pct".
 #' @param team_effect If `TRUE`, adds team as a factor so each franchise has
@@ -17,17 +17,17 @@
 #'   use `predict()` to return the model's fitted values per row or input new
 #'   values whose outcomes the model will predict.
 #' @examples
-#' panel <- wnba_team_panel()
+#' panel_name <- panel()
 #'
 #' # Win percentage on shooting, turnovers and rebounds
-#' model <- wnba_regression(panel, "efg_pct", "tov", "reb")
+#' model <- regression_model(panel_name, "efg_pct", "tov", "reb")
 #' summary(model)
 #'
 #' # Same model, comparing each team with itself over time
-#' model_team <- wnba_regression(panel, "efg_pct", "tov", "reb", team_effect = TRUE)
+#' model_team <- regression_model(panel_name, "efg_pct", "tov", "reb", team_effect = TRUE)
 #' summary(model_team)
 #' @export
-wnba_regression <- function(panel, ..., response = "win_pct", team_effect = FALSE) {
+regression_model <- function(panel, ..., response = "win_pct", team_effect = FALSE) {
 
   vars <- c(...)
 

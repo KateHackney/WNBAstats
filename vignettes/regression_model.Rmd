@@ -2,7 +2,7 @@
 title: "regression_model"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{house}
+  %\VignetteIndexEntry{regression model}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

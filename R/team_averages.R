@@ -4,23 +4,23 @@
 #' @param data data frame from WNBA
 #' @param team character vector identifying the team
 #' @importFrom dplyr filter summarise first
+#' @importFrom rlang .data .env
 #' @returns A data frame with four columns:
 #' * team: The team name
 #' * avg_wins: The mean number of wins per regular season.
 #' * avg_losses: The mean number of losses per regular season.
 #' * avg_win_pct: The mean of the team's regular-season winning percentages.
 #' @examples
-#' wnba_team_averages(WNBA_stats, "Atlanta Dream")
+#' team_averages(WNBA_stats, "Atlanta Dream")
 #'
 #' @export
-
-wnba_team_averages <- function(data, team) {
+team_averages <- function(data, team) {
   data |>
-    dplyr::filter(season_type == "Regular") |>
+    dplyr::filter(.data$season_type == "Regular", .data$team == .env$team) |>
     dplyr::summarise(
-      team = dplyr::first(team),
-      avg_wins = mean(w, na.rm = TRUE),
-      avg_losses = mean(l, na.rm = TRUE),
-      avg_win_pct = mean(win_pct, na.rm = TRUE)
+      team = .env$team,
+      avg_wins = mean(.data$w, na.rm = TRUE),
+      avg_losses = mean(.data$l, na.rm = TRUE),
+      avg_win_pct = mean(.data$win_pct, na.rm = TRUE)
     )
 }
