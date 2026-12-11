@@ -7,7 +7,11 @@
 
 <!-- badges: end -->
 
-The goal of WNBAstats is to …
+The purpose is to provide organized and neatly reported WNBA standings
+data across seasons (2010–2026), even with franchise relocations,
+expansion, and changing season lengths. The package also adds analytical
+tools like Pythagorean expectation and season-length-adjusted win
+percentage.
 
 ## Installation
 
@@ -25,7 +29,6 @@ This is a basic example which shows you how to solve a common problem:
 
 ``` r
 library(WNBAstats)
-## basic example code
 ```
 
 What is special about using `README.Rmd` instead of just `README.md`?

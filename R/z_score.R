@@ -12,10 +12,10 @@
 #' panel <- wnba_team_panel()
 #'
 #' # Points per game compared with each season's league average
-#' wnba_z_score(panel, "pts")
+#' z_score(panel, "pts")
 #'
 #' # Three-point attempts
-#' wnba_z_score(panel, "fg3a")
+#' z_score(panel, "fg3a")
 #'@importFrom rlang .data :=
 #'@importFrom dplyr group_by mutate ungroup
 #' @export

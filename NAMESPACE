@@ -6,7 +6,7 @@ export(wnba_plot_stats_trend)
 export(wnba_regression)
 export(wnba_team_averages)
 export(wnba_team_panel)
-export(wnba_z_score)
+export(z_score)
 importFrom(dplyr,
   filter,
   first,

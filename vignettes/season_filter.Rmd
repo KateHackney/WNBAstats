@@ -1,8 +1,8 @@
 ---
-title: "franchise_filter"
+title: "season_filter"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{house}
+  %\VignetteIndexEntry{season filter}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

@@ -2,7 +2,7 @@
 title: "franchise_filter"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{house}
+  %\VignetteIndexEntry{franchise filter}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
