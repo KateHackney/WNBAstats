@@ -55,7 +55,7 @@ A data frame with 542 rows and 39 variables:
 WNBA_stats
 }
 \description{
-Team statistics for the WNBA from the 2010 through 2026 seasons,
+Team statistics for the WNBA from the 2001 through 2026 seasons,
 including win-loss records, shooting, rebounding, and other box score
 totals, along with conference standing and postseason results.
 }

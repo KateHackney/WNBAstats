@@ -2,21 +2,26 @@
 % Please edit documentation in R/plot_trend.R
 \name{plot_trend}
 \alias{plot_trend}
-\title{Relationship between different variables}
+\title{Plot a team statistic over time}
 \usage{
-plot_trend(data, x, y)
+plot_trend(data, x = "year", y)
 }
 \arguments{
-\item{data}{data frame from WNBA}
+\item{data}{A data frame from \link{WNBA_stats}, such as the output of
+\code{\link[=franchise_filter]{franchise_filter()}}.}
 
-\item{x}{year}
+\item{x}{The column for the x-axis, in quotes. Defaults to "year".}
 
-\item{y}{multiple variables pct pts etc}
+\item{y}{The statistic to plot, in quotes (e.g., "pts", "win_pct").}
 }
 \value{
-A line plot
+A ggplot line plot.
 }
 \description{
-User imports the "y" variable they want. User imports the team at previous function. Then this function
-create line to show the relationship between years and "y" varaible.
+\code{plot_trend()} draws a line plot of one statistic across seasons. Filter
+\link{WNBA_stats} first, for example with \code{\link[=franchise_filter]{franchise_filter()}}, then pass the
+x and y column names in quotes.
+}
+\examples{
+plot_trend(franchise_filter(1, "Regular"), "year", "pts")
 }

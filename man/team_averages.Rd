@@ -4,10 +4,10 @@
 \alias{team_averages}
 \title{WNBA Team’s Average Regular-Season Wins, Losses, and Winning Percentage}
 \usage{
-team_averages(data, team)
+team_averages(data = WNBA_stats, team)
 }
 \arguments{
-\item{data}{data frame from WNBA}
+\item{data}{data frame from \link{WNBA_stats}.}
 
 \item{team}{character vector identifying the team}
 }

@@ -9,6 +9,7 @@
 #' @param response The outcome variable, in quotes. Defaults to "win_pct".
 #' @param team_effect If `TRUE`, adds team as a factor so each franchise has
 #'   its own baseline. Defaults to `FALSE`.
+#' @importFrom stats lm as.formula
 #' @returns An `lm` model object. Use `summary()` on it to see the
 #'   standardized coefficients, standard errors and p-values. Use `plot` to
 #'   check the regression assumptions with four diagnostic residuals vs fitted
