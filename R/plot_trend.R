@@ -12,7 +12,7 @@
 #' plot_trend(franchise_filter(1, "Regular"), "year", "pts")
 #' @importFrom rlang .data
 #' @export
-plot_trend <- function(data = WNBA_stats, x = "year", y) {
+plot_trend <- function(data =WNBA_stats, x = "year", y) {
   ggplot2::ggplot(data, ggplot2::aes(x = .data[[x]], y = .data[[y]])) +
     ggplot2::geom_line(color = "black", linewidth = 1.2) +
     ggplot2::geom_point(color = "blue", fill = "green", shape = 21, size = 3.5) +
