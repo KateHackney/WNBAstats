@@ -2,7 +2,7 @@
 title: "team_averages"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{team averages}
+  %\VignetteIndexEntry{team_averages}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -28,8 +28,18 @@ library(dplyr)
 
 ## Function Usage Example
 
-ADD EXPLANATION
+`team_averages()` takes a franchise's `team_id` and returns that team's name with its average wins, losses and winning percentage across all of its regular seasons. It uses the built-in `WNBA_stats` data automatically.
 
-```{r, message = FALSE, warning = FALSE, out.width = "70%"}
-#ADD EXAMPLES
+This example looks at the Atlanta Dream (`team_id` 1):
+
+```{r, message = FALSE, warning = FALSE}
+AD_avg <- team_averages(1)
+AD_avg
+```
+
+It also makes comparing franchises easy, such as the Minnesota Lynx (`team_id` 13) and the Phoenix Mercury (`team_id` 15):
+
+```{r, message = FALSE, warning = FALSE}
+team_averages(13)
+team_averages(15)
 ```

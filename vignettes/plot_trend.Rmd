@@ -1,0 +1,46 @@
+---
+title: "plot_trend"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{plot_trend}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r eval = FALSE}
+devtools::install()
+#DO WE NEED THIS?
+```
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+```
+
+## Function Usage Example
+
+`plot_trend()` takes a data frame and one statistic `y` (in quotes) and draws a line chart of that statistic over the years. It works best on the output of `franchise_filter()`, which has one row per season for one franchise.
+
+This example plots the Atlanta Dream's (`team_id` 1) regular-season winning percentage over time.
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+dream <- franchise_filter(1, "Regular")
+plot_trend(dream, "year", "win_pct")
+```
+
+Any numeric statistic can go on the y-axis, such as plus-minus:
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+plot_trend(dream, "year", "plus_minus")
+```
+
+Note that not every franchise dates back to 2001, so some lines start later.

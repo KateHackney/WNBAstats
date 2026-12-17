@@ -28,9 +28,22 @@ library(dplyr)
 
 ## Function Usage Example
 
-ADD EXPLANATION
+`regression_model()` fits an additive multiple regression on a panel from `panel()`:
 
-```{r, message = FALSE, warning = FALSE, out.width = "70%"}
-#ADD EXAMPLES
+$$E[\text{win\_pct} \mid x_1, \ldots, x_k] = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_k x_k$$
+
+List the explanatory variables in quotes after the panel. The response defaults to `win_pct`. All variables are standardized, so the coefficients can be compared directly: each one is the change in winning percentage, in standard deviations, for a one standard deviation increase in that variable.
+
+This example models regular-season winning percentage from 2001 to 2026 on rebounds, assists, turnovers and points.
+
+```{r, message = FALSE, warning = FALSE}
+panel0126 <- panel(2001:2026)
+
+regression_model(panel0126, "reb", "ast", "tov", "pts")
 ```
 
+Setting `team_effect = TRUE` adds the franchise as a factor, so each team is compared with its own average:
+
+```{r, message = FALSE, warning = FALSE}
+regression_model(panel0126, "reb", "ast", "tov", "pts", team_effect = TRUE)
+```

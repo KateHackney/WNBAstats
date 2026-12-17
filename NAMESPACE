@@ -6,19 +6,19 @@ export(plot_trend)
 export(regression_model)
 export(season_filter)
 export(team_averages)
-export(z_score)
 importFrom(dplyr,
   filter,
   first,
-  group_by,
   left_join,
   mutate,
   select,
-  summarise,
-  ungroup
+  summarise
 )
 importFrom(rlang,
-  ":=",
   .data,
   .env
+)
+importFrom(stats,
+  as.formula,
+  lm
 )

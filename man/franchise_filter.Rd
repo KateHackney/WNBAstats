@@ -4,14 +4,13 @@
 \alias{franchise_filter}
 \title{Get WNBA statistics for one franchise}
 \usage{
-franchise_filter(team_id, season_type = NULL)
+franchise_filter(team_id, season_type = "Regular")
 }
 \arguments{
 \item{team_id}{A franchise id number (1-15) from \link{WNBA_stats}. It stays
 the same when a team changes its name or city.}
 
-\item{season_type}{Either "Regular" or "Playoffs". Defaults to \code{NULL},
-which returns both.}
+\item{season_type}{Either "Regular" or "Playoffs".}
 }
 \value{
 A data frame with one row per season (and season type) for that

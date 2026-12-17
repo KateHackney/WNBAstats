@@ -4,7 +4,7 @@
 \alias{plot_trend}
 \title{Plot a team statistic over time}
 \usage{
-plot_trend(data, x = "year", y)
+plot_trend(data = WNBA_stats, x = "year", y)
 }
 \arguments{
 \item{data}{A data frame from \link{WNBA_stats}, such as the output of

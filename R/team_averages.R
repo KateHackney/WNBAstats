@@ -5,7 +5,7 @@
 #' stats data and returns the average wins, losses, and winning percentage in
 #' the regular season of each team.
 #' @param data data frame from [WNBA_stats].
-#' @param team character vector identifying the team
+#' @param team_id numeric vector identifying the franchise
 #' @importFrom dplyr filter summarise first
 #' @importFrom rlang .data .env
 #' @returns A data frame with four columns:
@@ -14,16 +14,19 @@
 #' * avg_losses: The mean number of losses per regular season.
 #' * avg_win_pct: The mean of the team's regular-season winning percentages.
 #' @examples
-#' team_averages(WNBA_stats, "Atlanta Dream")
+#' team_averages(1)
 #'
 #' @export
-team_averages <- function(data = WNBA_stats, team) {
+team_averages <- function(team_id, data = WNBA_stats) {
   data |>
-    dplyr::filter(.data$season_type == "Regular", .data$team == .env$team) |>
+    dplyr::filter(.data$season_type == "Regular",
+                  .data$team_id == .env$team_id) |>
+    dplyr::arrange(.data$year) |>
     dplyr::summarise(
-      team = .env$team,
-      avg_wins = mean(.data$w, na.rm = TRUE),
-      avg_losses = mean(.data$l, na.rm = TRUE),
+      team_id     = .env$team_id,
+      team        = dplyr::last(.data$team),
+      avg_wins    = mean(.data$w, na.rm = TRUE),
+      avg_losses  = mean(.data$l, na.rm = TRUE),
       avg_win_pct = mean(.data$win_pct, na.rm = TRUE)
     )
 }

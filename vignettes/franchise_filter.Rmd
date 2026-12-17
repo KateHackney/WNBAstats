@@ -16,21 +16,29 @@ knitr::opts_chunk$set(
 
 ## Setup
 
-```{r eval = FALSE}
-devtools::install()
-#DO WE NEED THIS?
-```
-
 ```{r setup, message = FALSE, warning = FALSE}
 library(WNBAstats)
 library(dplyr)
-#library(rlang)?
 ```
 
 ## Function Usage Example
 
-This example uses the `WNBAstats` dataset to filter the observations to [ADD FRANCHISE] in order to complete a data analysis on that franchise.
+`franchise_filter()` takes a `team_id` and a `season_type` ("Regular" or "Playoffs", with "Regular" as the default) and returns every season for that franchise. Because it filters on `team_id` rather than team name, a franchise is followed through name changes and relocations.
 
-```{r, message = FALSE, warning = FALSE, out.width = "70%"}
-#ADD EXAMPLE
+This example uses the `WNBA_stats` dataset to filter the observations to the Las Vegas Aces franchise (`team_id` 10) in order to complete a data analysis on that franchise. The franchise played as the Utah Starzz and the San Antonio Stars before moving to Las Vegas.
+
+```{r, message = FALSE, warning = FALSE}
+aces <- franchise_filter(10, "Regular")
+
+aces |>
+  select(year, team, w, l, win_pct)
+```
+
+The same franchise's playoff seasons:
+
+```{r, message = FALSE, warning = FALSE}
+aces_playoffs <- franchise_filter(10, "Playoffs")
+
+aces_playoffs |>
+  select(year, team, w, l, champion)
 ```

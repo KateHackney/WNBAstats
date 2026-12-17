@@ -2,14 +2,15 @@
 % Please edit documentation in R/team_averages.R
 \name{team_averages}
 \alias{team_averages}
-\title{WNBA Team’s Average Regular-Season Wins, Losses, and Winning Percentage}
+\title{WNBA Team’s Average Regular-Season Wins, Losses, and Winning
+Percentage}
 \usage{
-team_averages(data = WNBA_stats, team)
+team_averages(team_id, data = WNBA_stats)
 }
 \arguments{
-\item{data}{data frame from \link{WNBA_stats}.}
+\item{team_id}{numeric vector identifying the franchise}
 
-\item{team}{character vector identifying the team}
+\item{data}{data frame from \link{WNBA_stats}.}
 }
 \value{
 A data frame with four columns:
@@ -21,9 +22,11 @@ A data frame with four columns:
 }
 }
 \description{
-Given a team name from the WNBA, the wnba_team_averages() function calls the WNBA_stats data and returns the average wins, losses, and winning percentage in the regular season of each team.
+Given a team name from the WNBA, the team_averages() function calls the
+stats data and returns the average wins, losses, and winning percentage in
+the regular season of each team.
 }
 \examples{
-team_averages(WNBA_stats, "Atlanta Dream")
+team_averages(1)
 
 }
