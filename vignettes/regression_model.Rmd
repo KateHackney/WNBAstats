@@ -1,0 +1,49 @@
+---
+title: "regression_model"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{regression model}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r eval = FALSE}
+devtools::install()
+#DO WE NEED THIS?
+```
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+```
+
+## Function Usage Example
+
+`regression_model()` fits an additive multiple regression on a panel from `panel()`:
+
+$$E[\text{win\_pct} \mid x_1, \ldots, x_k] = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_k x_k$$
+
+List the explanatory variables in quotes after the panel. The response defaults to `win_pct`. All variables are standardized, so the coefficients can be compared directly: each one is the change in winning percentage, in standard deviations, for a one standard deviation increase in that variable.
+
+This example models regular-season winning percentage from 2001 to 2026 on rebounds, assists, turnovers and points.
+
+```{r, message = FALSE, warning = FALSE}
+panel0126 <- panel(2001:2026)
+
+regression_model(panel0126, "reb", "ast", "tov", "pts")
+```
+
+Setting `team_effect = TRUE` adds the franchise as a factor, so each team is compared with its own average:
+
+```{r, message = FALSE, warning = FALSE}
+regression_model(panel0126, "reb", "ast", "tov", "pts", team_effect = TRUE)
+```

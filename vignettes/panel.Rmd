@@ -1,0 +1,42 @@
+---
+title: "panel"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{panel}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+```
+
+## Function Usage Example
+`panel()` takes a range of `seasons` (2001 to 2026 by default) and returns one row per team per season. Each row holds the team's regular-season statistics plus `po_w` and `po_l`, its playoff wins and losses (0 if it missed the playoffs). This is the data that `regression_model()` uses.
+
+This example builds a panel for the 2020 to 2026 seasons.
+
+```{r, message = FALSE, warning = FALSE}
+panel2026 <- panel(2020:2026)
+
+panel2026 |>
+  select(year, team, w, l, win_pct, po_w, po_l) |>
+  head(10)
+```
+
+If no arguments are called, `panel()` uses all seasons from 2001 to 2026:
+
+```{r, message = FALSE, warning = FALSE}
+full_panel <- panel()
+nrow(full_panel)
+```

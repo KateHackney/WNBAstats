@@ -1,0 +1,45 @@
+---
+title: "season_filter"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{season_filter}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+```
+
+## Function Usage Example
+
+`season_filter()` takes a four-digit `year` and a `season_type` ("Regular" or "Playoffs", with "Regular" as the default) and returns one row per team from the `WNBA_stats` dataset for that season.
+
+This example filters the data to the 2024 regular season and then ranks the teams by winning percentage.
+
+```{r, message = FALSE, warning = FALSE}
+season24 <- season_filter(2024)
+
+season24 |>
+  select(team, conf, w, l, win_pct) |>
+  arrange(desc(win_pct))
+```
+
+Setting `season_type` to "Playoffs" returns the teams that made the 2024 playoffs, along with their playoff statistics.
+
+```{r, message = FALSE, warning = FALSE}
+playoffs24 <- season_filter(2024, "Playoffs")
+
+playoffs24 |>
+  select(team, w, l, champion)
+```
