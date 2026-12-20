@@ -1,0 +1,40 @@
+---
+title: "plot_dot"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{plot_dot}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Setup
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+```
+
+## Function Usage Example
+
+`plot_dot()` takes a data frame and two column names (`x` and `y`) and creates a dot plot comparing values across observations. It works best on the output of `season_filter()`, which has one row per team for a single season.
+
+This example compares the regular-season winning percentage of every team in 2024.
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+season_2024 <- season_filter(2024, "Regular")
+plot_dot(season_2024, x = team, y = win_pct)
+```
+
+Any numeric statistic can go on the y-axis, such as points per game (`pts`):
+
+```{r, message = FALSE, warning = FALSE, out.width = "70%"}
+plot_dot(season_2024, x = team, y = pts)
+```
+
+Note that `plot_dot()` expects unquoted column names (for example, `team` and `win_pct`), unlike `plot_trend()`, which takes quoted strings.
