@@ -55,16 +55,16 @@ The package provides functions organized into three main workflows:
 
 ### Data & Filtering
 * `season_filter(year, season_type = "Regular")`: Returns team statistics for a single season (`"Regular"` or `"Playoffs"`).
-* `franchise_filter(team_id, season_type)`: Returns every season of statistics for a single franchise using its persistent `team_id`[cite: 4].
-* `panel(seasons = 2001:2026)`: Combines regular season and playoff results into a single team-season panel (one row per team per season), adding `po_w` and `po_l` for playoff wins and losses[cite: 4].
+* `franchise_filter(team_id, season_type)`: Returns every season of statistics for a single franchise using its persistent `team_id`.
+* `panel(seasons = 2001:2026)`: Combines regular season and playoff results into a single team-season panel (one row per team per season), adding `po_w` and `po_l` for playoff wins and losses.
 
 ### Statistical Modeling & Summaries
-* `team_averages(data = WNBA_stats, team)`: Computes a team's average regular-season wins, losses, and winning percentage[cite: 4].
-* `regression_model(panel, ..., response = "win_pct", team_effect = FALSE)`: Fits a multiple linear regression model on standardized team-season variables, with an optional franchise fixed effect[cite: 4].
+* `team_averages(data = WNBA_stats, team)`: Computes a team's average regular-season wins, losses, and winning percentage.
+* `regression_model(panel, ..., response = "win_pct", team_effect = FALSE)`: Fits a multiple linear regression model on standardized team-season variables, with an optional franchise fixed effect.
 
 ### Visualization
-* `plot_trend(data = WNBA_stats, x = "year", y)`: Draws a `ggplot2` line plot of a team statistic over time[cite: 4].
-* `plot_dot(data, x, y)`: Creates a `ggplot2` dot plot to compare teams against a chosen statistic (such as `win_pct`)[cite: 4].
+* `plot_trend(data = WNBA_stats, x = "year", y)`: Draws a `ggplot2` line plot of a team statistic over time.
+* `plot_dot(data, x, y)`: Creates a `ggplot2` dot plot to compare teams against a chosen statistic (such as `win_pct`).
 
 ## Example
 
