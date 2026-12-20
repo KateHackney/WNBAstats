@@ -23,6 +23,66 @@ You can install the development version of WNBAstats from
 pak::pak("KateHackney/WNBAstats")
 ```
 
+## Data Overview
+
+The package includes one built-in dataset, `WNBA_stats`, which contains
+team-level WNBA regular season and playoff statistics from 2001 to 2026.
+
+- **Season types:** Includes both regular season (334 rows) and playoff
+  (208 rows) entries, identified by `season_type` (`"Regular"` or
+  `"Playoffs"`).
+- **Franchise tracking:** Covers 20 unique `team_id` values (1–20)
+  across 25 team names. Each franchise keeps the same `team_id` through
+  relocations and rebrands, making it easy to track team history and
+  expansion over time.
+- **Key variable groups:**
+  - **Identifiers & context:** `id`, `team`, `team_id`, `conf`, `year`,
+    `season_type`, `season_length`, `conf_rank`, `made_playoffs`,
+    `champion`
+  - **Record & scoring:** `gp`, `w`, `l`, `win_pct`, `min`, `pts`,
+    `opp_pts`, `plus_minus`
+  - **Shooting & efficiency:** `fgm`, `fga`, `fg_pct`, `fg3m`, `fg3a`,
+    `fg3_pct`, `ftm`, `fta`, `ft_pct`, `efg_pct`, `ts_pct`
+  - **Rebounding, playmaking & defense:** `oreb`, `dreb`, `reb`, `ast`,
+    `tov`, `stl`, `blk`, `blka`, `pf`, `pfd`
+
+You can inspect the dataset directly after loading the package:
+
+``` r
+library(WNBAstats)
+dim(WNBA_stats)
+#> [1] 542  39
+head(WNBA_stats)
+#>   id                   team team_id conf year season_type gp  w  l win_pct  min
+#> 1  1          Atlanta Dream       1 East 2026     Regular 44 30 14   0.682 40.1
+#> 2  2            Chicago Sky       3 East 2026     Regular 44 16 28   0.364 40.2
+#> 3  3        Connecticut Sun       5 East 2026     Regular 44 11 33   0.250 40.1
+#> 4  4           Dallas Wings       6 West 2026     Regular 44 27 17   0.614 40.2
+#> 5  5 Golden State Valkyries       7 West 2026     Regular 44 32 12   0.727 40.1
+#> 6  6          Indiana Fever       9 East 2026     Regular 44 28 16   0.636 40.5
+#>    pts  fgm  fga fg_pct fg3m fg3a fg3_pct  ftm  fta ft_pct oreb dreb  reb  ast
+#> 1 91.3 31.6 71.5   44.2  9.0 27.5    32.5 19.2 24.4   78.6 10.6 25.0 35.6 21.5
+#> 2 86.8 31.1 69.8   44.5  7.3 23.3    31.5 17.3 22.6   76.5  7.7 25.3 33.0 21.6
+#> 3 78.9 29.1 68.5   42.5  5.9 20.1    29.5 14.7 20.7   70.9  9.1 23.5 32.6 19.1
+#> 4 89.4 33.3 71.0   46.8  8.3 23.8    34.6 14.6 18.6   78.7  8.5 26.1 34.6 22.3
+#> 5 82.2 28.7 68.0   42.2 10.4 30.3    34.4 14.3 18.4   77.4  9.1 24.2 33.3 19.3
+#> 6 96.0 33.7 69.2   48.7 10.3 26.6    38.6 18.2 22.6   80.7  7.9 25.5 33.4 20.7
+#>    tov stl blk blka   pf  pfd plus_minus season_length conf_rank made_playoffs
+#> 1 13.4 9.1 3.3  5.2 19.6 21.2        6.9            56         1          TRUE
+#> 2 13.3 7.0 4.7  5.0 21.1 19.3       -3.9            44         5         FALSE
+#> 3 14.6 7.9 4.4  4.5 22.3 19.7       -9.2            44         6         FALSE
+#> 4 12.1 6.8 4.2  3.5 18.3 18.4        4.1            47         4          TRUE
+#> 5 11.5 7.8 4.0  3.6 19.2 18.9        7.0            57         2          TRUE
+#> 6 14.3 7.0 3.8  3.9 21.3 22.1        5.5            47         2          TRUE
+#>   opp_pts efg_pct ts_pct champion
+#> 1    84.4    50.5   55.5    FALSE
+#> 2    90.7    49.8   54.4    FALSE
+#> 3    88.1    46.8   50.8    FALSE
+#> 4    85.3    52.7   56.5    FALSE
+#> 5    75.2    49.9   54.0     TRUE
+#> 6    90.5    56.1   60.6    FALSE
+```
+
 ## Example
 
 This is a basic example which shows you how to solve a common problem:

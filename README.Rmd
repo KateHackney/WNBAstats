@@ -29,6 +29,25 @@ You can install the development version of WNBAstats from [GitHub](https://githu
 pak::pak("KateHackney/WNBAstats")
 ```
 
+## Data Overview
+
+The package includes one built-in dataset, `WNBA_stats`, which contains team-level WNBA regular season and playoff statistics from 2001 to 2026.
+
+* **Season types:** Includes both regular season (334 rows) and playoff (208 rows) entries, identified by `season_type` (`"Regular"` or `"Playoffs"`).
+* **Franchise tracking:** Covers 20 unique `team_id` values (1–20) across 25 team names. Each franchise keeps the same `team_id` through relocations and rebrands, making it easy to track team history and expansion over time.
+* **Key variable groups:**
+  * **Identifiers & context:** `id`, `team`, `team_id`, `conf`, `year`, `season_type`, `season_length`, `conf_rank`, `made_playoffs`, `champion`
+  * **Record & scoring:** `gp`, `w`, `l`, `win_pct`, `min`, `pts`, `opp_pts`, `plus_minus`
+  * **Shooting & efficiency:** `fgm`, `fga`, `fg_pct`, `fg3m`, `fg3a`, `fg3_pct`, `ftm`, `fta`, `ft_pct`, `efg_pct`, `ts_pct`
+  * **Rebounding, playmaking & defense:** `oreb`, `dreb`, `reb`, `ast`, `tov`, `stl`, `blk`, `blka`, `pf`, `pfd`
+
+You can inspect the dataset directly after loading the package:
+
+```{r data-preview}
+library(WNBAstats)
+head(WNBAstats)
+```
+
 ## Example
 
 This is a basic example which shows you how to solve a common problem:
