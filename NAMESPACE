@@ -7,6 +7,7 @@ export(plot_trend)
 export(regression_model)
 export(season_filter)
 export(team_averages)
+export(wnba_pythag)
 importFrom(dplyr,
   filter,
   first,

@@ -1,5 +1,5 @@
 Package: WNBAstats
-Title: What the Package Does (One Line, Title Case)
+Title: WNBA R Package - Tracking Franchise History & What Wins in the WNBA (2001–2026)
 Version: 0.0.0.9000
 Authors@R: 
     person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
