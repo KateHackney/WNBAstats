@@ -6,6 +6,7 @@ export(plot_trend)
 export(regression_model)
 export(season_filter)
 export(team_averages)
+export(wnba_plot_dot)
 importFrom(dplyr,
   filter,
   first,
@@ -14,6 +15,7 @@ importFrom(dplyr,
   select,
   summarise
 )
+importFrom(ggplot2,ggplot)
 importFrom(rlang,
   .data,
   .env
