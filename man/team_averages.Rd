@@ -5,7 +5,7 @@
 \title{WNBA Team’s Average Regular-Season Wins, Losses, and Winning
 Percentage}
 \usage{
-team_averages(team_id, data = WNBA_stats)
+team_averages(team_id, data = WNBAstats::WNBA_stats)
 }
 \arguments{
 \item{team_id}{numeric vector identifying the franchise}

@@ -6,6 +6,7 @@
 #' @param seasons A vector of four-digit years from 2001 to 2026.
 #'   Defaults to 2001:2026.
 #' @importFrom dplyr filter select left_join mutate
+#' @importFrom rlang .data
 #' @returns A data frame with one row per team-season. It has the regular
 #'   season columns from [WNBA_stats] (without `id` and `season_type`), plus
 #'   `po_w` and `po_l`, the team's playoff wins and losses (0 if it missed
@@ -18,18 +19,19 @@
 #' panel(2020:2024)
 #' @export
 panel <- function(seasons = 2001:2026) {
+  regular <- dplyr::filter(WNBAstats::WNBA_stats,
+                           .data$year %in% seasons,
+                           .data$season_type == "Regular")
 
-  regular <- dplyr::filter(WNBA_stats, year %in% seasons, season_type == "Regular")
-
-  playoffs <- WNBA_stats |>
-    dplyr::filter(season_type == "Playoffs") |>
-    dplyr::select(team_id, year, po_w = w, po_l = l)
+  playoffs <- WNBAstats::WNBA_stats |>
+    dplyr::filter(.data$season_type == "Playoffs") |>
+    dplyr::select("team_id", "year", po_w = "w", po_l = "l")
 
   regular |>
     dplyr::left_join(playoffs, by = c("team_id", "year")) |>
     dplyr::mutate(
-      po_w = ifelse(is.na(po_w), 0, po_w),
-      po_l = ifelse(is.na(po_l), 0, po_l)
+      po_w = ifelse(is.na(.data$po_w), 0, .data$po_w),
+      po_l = ifelse(is.na(.data$po_l), 0, .data$po_l)
     ) |>
-    dplyr::select(-id, -season_type)
+    dplyr::select(-"id", -"season_type")
 }

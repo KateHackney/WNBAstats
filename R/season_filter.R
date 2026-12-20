@@ -12,6 +12,7 @@
 #' @importFrom rlang .env .data
 #' @export
 season_filter <- function(year, season_type = "Regular") {
-  dplyr::filter(WNBA_stats, .data$year == .env$year,
-         .data$season_type == .env$season_type)
+  dplyr::filter(WNBAstats::WNBA_stats,
+                .data$year == .env$year,
+                .data$season_type == .env$season_type)
 }

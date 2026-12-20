@@ -17,7 +17,7 @@
 #' team_averages(1)
 #'
 #' @export
-team_averages <- function(team_id, data = WNBA_stats) {
+team_averages <- function(team_id, data = WNBAstats::WNBA_stats) {
   data |>
     dplyr::filter(.data$season_type == "Regular",
                   .data$team_id == .env$team_id) |>
