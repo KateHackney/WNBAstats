@@ -1,4 +1,4 @@
-#' @title create a dot plot for WNBA stats
+#' @title Create a dot plot for WNBA stats
 #' @description
 #' create a dot plot to visualize two varaibles between WNBA stats
 #'
@@ -8,10 +8,7 @@
 #' @importFrom  ggplot2 ggplot
 #' @returns a dot plot
 #' @export
-
-
-wnba_plot_dot <- function(data, x, y) {
-
+plot_dot <- function(data, x, y) {
   ggplot2::ggplot(data, ggplot2::aes(x = {{ x }},
                                      y = {{ y }})) +
     ggplot2::geom_point() +
