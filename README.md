@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/KateHackney/SDS270_Final/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KateHackney/SDS270_Final/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The purpose is to provide organized and neatly reported WNBA standings
