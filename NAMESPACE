@@ -2,11 +2,11 @@
 
 export(franchise_filter)
 export(panel)
+export(plot_dot)
 export(plot_trend)
 export(regression_model)
 export(season_filter)
 export(team_averages)
-export(wnba_plot_dot)
 importFrom(dplyr,
   filter,
   first,
