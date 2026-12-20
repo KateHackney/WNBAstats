@@ -8,7 +8,7 @@
 <!-- badges: end -->
 
 The purpose is to provide organized and neatly reported WNBA standings
-data across seasons (2010–2026), even with franchise relocations,
+data across seasons (2001–2026), even with franchise relocations,
 expansion, and changing season lengths. The package also adds analytical
 tools like Pythagorean expectation and season-length-adjusted win
 percentage.
@@ -91,16 +91,17 @@ The package provides functions organized into three main workflows:
 
 - `season_filter(year, season_type = "Regular")`: Returns team
   statistics for a single season (`"Regular"` or `"Playoffs"`).
-- `franchise_filter(team_id, season_type)`: Returns every season of
-  statistics for a single franchise using its persistent `team_id`.
+- `franchise_filter(team_id, season_type = "Regular")`: Returns every
+  season of statistics for a single franchise using its persistent
+  `team_id`.
 - `panel(seasons = 2001:2026)`: Combines regular season and playoff
   results into a single team-season panel (one row per team per season),
   adding `po_w` and `po_l` for playoff wins and losses.
 
 ### Statistical Modeling & Summaries
 
-- `team_averages(data = WNBA_stats, team)`: Computes a team’s average
-  regular-season wins, losses, and winning percentage.
+- `team_averages(team_id, data = WNBAstats::WNBA_stats)`: Computes a
+  team’s average regular-season wins, losses, and winning percentage.
 - `regression_model(panel, ..., response = "win_pct", team_effect = FALSE)`:
   Fits a multiple linear regression model on standardized team-season
   variables, with an optional franchise fixed effect.
@@ -114,32 +115,29 @@ The package provides functions organized into three main workflows:
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+Here is a quick workflow to filter a franchise’s history, check its
+average performance, and visualize its scoring trend:
 
 ``` r
 library(WNBAstats)
+
+# 1. Get regular season data for franchise 1 (Atlanta Dream)
+dream <- franchise_filter(1, season_type = "Regular")
+
+# 2. Check average wins, losses, and win percentage
+team_averages(1)
+#>   team_id          team avg_wins avg_losses avg_win_pct
+#> 1       1 Atlanta Dream 16.52632   18.52632   0.4625263
+
+# 3. Plot points per game over time
+plot_trend(dream, x = "year", y = "pts")
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`?
-You can include R chunks like so:
+<img src="man/figures/README-example-1.png" alt="" width="100%" />
 
-``` r
-summary(cars)
-#>      speed           dist       
-#>  Min.   : 4.0   Min.   :  2.00  
-#>  1st Qu.:12.0   1st Qu.: 26.00  
-#>  Median :15.0   Median : 36.00  
-#>  Mean   :15.4   Mean   : 42.98  
-#>  3rd Qu.:19.0   3rd Qu.: 56.00  
-#>  Max.   :25.0   Max.   :120.00
-```
-
-You’ll still need to render `README.Rmd` regularly, to keep `README.md`
-up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-<img src="man/figures/README-pressure-1.png" alt="" width="100%" />
+For more detailed guides and examples for every function (including
+`season_filter()`, `panel()`, `regression_model()`, and `plot_dot()`),
+see the package vignettes with `browseVignettes("WNBAstats")`.
 
 In that case, don’t forget to commit and push the resulting figure
 files, so they display on GitHub and CRAN.
