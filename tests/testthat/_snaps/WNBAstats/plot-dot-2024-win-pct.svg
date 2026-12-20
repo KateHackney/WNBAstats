@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMzUuMjR8NzE0LjUyfDIyLjc4fDQ3NC43MQ=='>
+    <rect x='35.24' y='22.78' width='679.28' height='451.93' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzUuMjR8NzE0LjUyfDIyLjc4fDQ3NC43MQ==)'>
+<polyline points='35.24,385.69 714.52,385.69 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,248.75 714.52,248.75 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,111.80 714.52,111.80 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,454.17 714.52,454.17 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,317.22 714.52,317.22 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,180.27 714.52,180.27 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='35.24,43.33 714.52,43.33 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='68.65,474.71 68.65,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='124.32,474.71 124.32,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='180.00,474.71 180.00,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='235.68,474.71 235.68,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='291.36,474.71 291.36,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='347.04,474.71 347.04,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='402.72,474.71 402.72,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='458.40,474.71 458.40,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='514.08,474.71 514.08,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='569.76,474.71 569.76,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='625.43,474.71 625.43,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='681.11,474.71 681.11,22.78 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='681.11' cy='351.46' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='625.43' cy='163.15' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='569.76' cy='265.86' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='514.08' cy='43.33' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='458.40' cy='77.56' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='402.72' cy='454.17' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='347.04' cy='128.92' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='291.36' cy='248.75' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='235.68' cy='437.05' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='180.00' cy='111.80' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='124.32' cy='368.57' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+<circle cx='68.65' cy='334.34' r='1.95' style='stroke-width: 0.71; fill: #000000;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='30.31' y='457.19' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='12.23px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='30.31' y='320.25' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='12.23px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='30.31' y='183.30' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='12.23px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='30.31' y='46.35' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='12.23px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text transform='translate(74.70,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='56.25px' lengthAdjust='spacingAndGlyphs'>Atlanta Dream</text>
+<text transform='translate(130.38,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='49.42px' lengthAdjust='spacingAndGlyphs'>Chicago Sky</text>
+<text transform='translate(186.06,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='64.58px' lengthAdjust='spacingAndGlyphs'>Connecticut Sun</text>
+<text transform='translate(241.74,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='51.35px' lengthAdjust='spacingAndGlyphs'>Dallas Wings</text>
+<text transform='translate(297.42,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='53.81px' lengthAdjust='spacingAndGlyphs'>Indiana Fever</text>
+<text transform='translate(353.10,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='63.61px' lengthAdjust='spacingAndGlyphs'>Las Vegas Aces</text>
+<text transform='translate(408.77,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='78.29px' lengthAdjust='spacingAndGlyphs'>Los Angeles Sparks</text>
+<text transform='translate(464.45,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='61.65px' lengthAdjust='spacingAndGlyphs'>Minnesota Lynx</text>
+<text transform='translate(520.13,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='67.01px' lengthAdjust='spacingAndGlyphs'>New York Liberty</text>
+<text transform='translate(575.81,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='66.04px' lengthAdjust='spacingAndGlyphs'>Phoenix Mercury</text>
+<text transform='translate(631.49,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='53.32px' lengthAdjust='spacingAndGlyphs'>Seattle Storm</text>
+<text transform='translate(687.17,518.78) rotate(-90)' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='78.27px' lengthAdjust='spacingAndGlyphs'>Washington Mystics</text>
+<text x='374.88' y='568.24' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='24.46px' lengthAdjust='spacingAndGlyphs'>team</text>
+<text transform='translate(13.05,248.75) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='37.30px' lengthAdjust='spacingAndGlyphs'>win_pct</text>
+<text x='35.24' y='14.56' style='font-size: 13.20px; font-family: sans;' textLength='128.44px' lengthAdjust='spacingAndGlyphs'>plot_dot 2024 win_pct</text>
+</g>
+</svg>
