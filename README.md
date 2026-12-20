@@ -139,5 +139,16 @@ For more detailed guides and examples for every function (including
 `season_filter()`, `panel()`, `regression_model()`, and `plot_dot()`),
 see the package vignettes with `browseVignettes("WNBAstats")`.
 
-In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub and CRAN.
+## Data Source
+
+## Data Sources
+
+The `WNBA_stats` dataset was compiled from two official WNBA sources:
+
+- **Season standings:** [WNBA Official
+  Standings](https://www.wnba.com/standings)
+- **Team statistics:** [WNBA Official Team
+  Stats](https://stats.wnba.com/teams/)
+
+The dataset covers the 2001–2026 regular seasons and playoffs, and was
+last updated in December 2026.
