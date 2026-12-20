@@ -3,7 +3,7 @@
 #' `franchise_filter()` returns every season of statistics from the
 #' [WNBA_stats] dataset for one franchise, for the regular season, the
 #' playoffs, or both.
-#' @param team_id A franchise id number (1-15) from [WNBA_stats]. It stays
+#' @param team_id A franchise id number (1-20) from [WNBA_stats]. It stays
 #'   the same when a team changes its name or city.
 #' @param season_type Either "Regular" or "Playoffs".
 #' @returns A data frame with one row per season (and season type) for that

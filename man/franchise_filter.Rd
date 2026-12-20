@@ -7,7 +7,7 @@
 franchise_filter(team_id, season_type = "Regular")
 }
 \arguments{
-\item{team_id}{A franchise id number (1-15) from \link{WNBA_stats}. It stays
+\item{team_id}{A franchise id number (1-20) from \link{WNBA_stats}. It stays
 the same when a team changes its name or city.}
 
 \item{season_type}{Either "Regular" or "Playoffs".}

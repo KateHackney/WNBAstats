@@ -139,8 +139,6 @@ For more detailed guides and examples for every function (including
 `season_filter()`, `panel()`, `regression_model()`, and `plot_dot()`),
 see the package vignettes with `browseVignettes("WNBAstats")`.
 
-## Data Source
-
 ## Data Sources
 
 The `WNBA_stats` dataset was compiled from two official WNBA sources:

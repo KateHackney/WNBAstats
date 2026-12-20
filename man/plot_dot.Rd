@@ -9,7 +9,7 @@ plot_dot(data, x, y)
 \arguments{
 \item{data}{a data frame containing WNBA stats}
 
-\item{x}{the column name for the x aixs}
+\item{x}{the column name for the x axis}
 
 \item{y}{the column name for the y axis}
 }
@@ -17,5 +17,9 @@ plot_dot(data, x, y)
 a dot plot
 }
 \description{
-create a dot plot to visualize two varaibles between WNBA stats
+Create a dot plot to visualize two variables from WNBA team statistics.
+}
+\examples{
+season_2024 <- season_filter(2024)
+plot_dot(season_2024, x = team, y = win_pct)
 }
