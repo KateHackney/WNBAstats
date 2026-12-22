@@ -38,7 +38,7 @@
 #'   \item{pf}{Personal fouls committed}
 #'   \item{pfd}{Personal fouls drawn}
 #'   \item{plus_minus}{Point differential while on the court (points scored minus points allowed)}
-#'   \item{season_length}{Number of regular season games scheduled that year}
+#'   \item{season_length}{Total games the team played that year, regular season plus playoffs}
 #'   \item{conf_rank}{Final regular season rank within the conference}
 #'   \item{made_playoffs}{Whether the team made the playoffs that season (TRUE or FALSE)}
 #'   \item{opp_pts}{Points allowed to opponents}

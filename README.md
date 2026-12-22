@@ -5,14 +5,14 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/KateHackney/SDS270_Final/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KateHackney/SDS270_Final/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/KateHackney/WNBAstats/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KateHackney/WNBAstats/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The purpose is to provide organized and neatly reported WNBA standings
-data across seasons (2001–2026), even with franchise relocations,
-expansion, and changing season lengths. The package also adds analytical
-tools like Pythagorean expectation and season-length-adjusted win
-percentage.
+WNBAstats provides organized WNBA team statistics across seasons
+(2001–2026), even with franchise relocations, expansion, and changing
+season lengths. The package also includes functions to filter seasons
+and franchises, summarize and plot team performance, and fit linear
+regression models.
 
 ## Installation
 

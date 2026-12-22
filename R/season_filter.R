@@ -12,6 +12,11 @@
 #' @importFrom rlang .env .data
 #' @export
 season_filter <- function(year, season_type = "Regular") {
+  stopifnot(
+    "year must be a numeric value" = is.numeric(year),
+    "season_type must be a character string" = is.character(season_type)
+  )
+
   dplyr::filter(WNBAstats::WNBA_stats,
                 .data$year == .env$year,
                 .data$season_type == .env$season_type)

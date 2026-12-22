@@ -7,14 +7,15 @@
 plot_dot(data, x, y)
 }
 \arguments{
-\item{data}{a data frame containing WNBA stats}
+\item{data}{A data frame containing WNBA stats, such as \link{WNBA_stats} or
+the output of \code{\link[=season_filter]{season_filter()}}.}
 
-\item{x}{the column name for the x axis}
+\item{x}{The column for the x axis, without quotes (e.g., team).}
 
-\item{y}{the column name for the y axis}
+\item{y}{The numeric column for the y axis, without quotes (e.g., win_pct).}
 }
 \value{
-a dot plot
+A ggplot dot plot.
 }
 \description{
 Create a dot plot to visualize two variables from WNBA team statistics.

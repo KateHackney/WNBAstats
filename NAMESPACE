@@ -8,8 +8,9 @@ export(regression_model)
 export(season_filter)
 export(team_averages)
 importFrom(dplyr,
+  arrange,
   filter,
-  first,
+  last,
   left_join,
   mutate,
   select,

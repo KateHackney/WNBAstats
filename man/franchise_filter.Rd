@@ -10,16 +10,16 @@ franchise_filter(team_id, season_type = "Regular")
 \item{team_id}{A franchise id number (1-20) from \link{WNBA_stats}. It stays
 the same when a team changes its name or city.}
 
-\item{season_type}{Either "Regular" or "Playoffs".}
+\item{season_type}{Either "Regular" or "Playoffs". Defaults to
+"Regular".}
 }
 \value{
-A data frame with one row per season (and season type) for that
-franchise.
+A data frame with one row per season for that franchise.
 }
 \description{
 \code{franchise_filter()} returns every season of statistics from the
-\link{WNBA_stats} dataset for one franchise, for the regular season, the
-playoffs, or both.
+\link{WNBA_stats} dataset for one franchise, for either the regular season
+or the playoffs.
 }
 \examples{
 franchise_filter(1)

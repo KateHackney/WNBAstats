@@ -16,10 +16,6 @@ knitr::opts_chunk$set(
 
 ## Setup
 
-```{r eval = FALSE}
-devtools::install()
-```
-
 ```{r setup, message = FALSE, warning = FALSE}
 library(WNBAstats)
 library(dplyr)

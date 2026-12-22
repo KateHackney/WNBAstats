@@ -19,6 +19,8 @@
 #' panel(2020:2024)
 #' @export
 panel <- function(seasons = 2001:2026) {
+  stopifnot("seasons must be a numeric value" = is.numeric(seasons))
+
   regular <- dplyr::filter(WNBAstats::WNBA_stats,
                            .data$year %in% seasons,
                            .data$season_type == "Regular")
