@@ -39,6 +39,7 @@ model <- regression_model(panel_name, "efg_pct", "tov", "reb")
 summary(model)
 
 # Same model, comparing each team with itself over time
-model_team <- regression_model(panel_name, "efg_pct", "tov", "reb", team_effect = TRUE)
+model_team <- regression_model(panel_name, "efg_pct", "tov", "reb",
+                               team_effect = TRUE)
 summary(model_team)
 }

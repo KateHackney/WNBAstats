@@ -16,7 +16,7 @@ test_that("check the chosen team's record in one season", {
 test_that("check for invalid input types", {
   expect_error(
     franchise_filter("1"),
-    regexp = "year must be a numeric"
+    regexp = "team_id must be a numeric"
   )
   expect_error(
     franchise_filter(1, 2026),

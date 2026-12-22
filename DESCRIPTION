@@ -1,10 +1,15 @@
 Package: WNBAstats
-Title: What the Package Does (One Line, Title Case)
+Title: WNBA R Package - Tracking Franchise History & What Wins in the WNBA (2001–2026)
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: CC0
+    c(
+    person("Kate", "Hackney", , "khackney@smith.edu", role = c("aut", "cre")),
+    person("Phyllis", "Lin", , "plin@smith.edu", role = "aut"),
+    person("Shengye", "Shen", , "sshen@smith.edu", role = "aut")
+    )
+Description: Our package focuses on checking WNBA season records, tracing team history, and comparing performance with other teams. 
+    The purpose is to provide organized and neatly reported WNBA standings data across seasons (2001–2026), even with franchise relocations, expansion, and changing season lengths. The package also adds analytical tools like team averages, trend plots, and linear regression modeling.
+License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -18,6 +23,7 @@ Imports:
 Suggests: 
     knitr,
     rmarkdown,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    vdiffr
 VignetteBuilder: knitr
 Config/testthat/edition: 3

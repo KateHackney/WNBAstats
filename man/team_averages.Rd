@@ -8,23 +8,24 @@ Percentage}
 team_averages(team_id, data = WNBAstats::WNBA_stats)
 }
 \arguments{
-\item{team_id}{numeric vector identifying the franchise}
+\item{team_id}{A franchise id number (1-20) from \link{WNBA_stats}.}
 
-\item{data}{data frame from \link{WNBA_stats}.}
+\item{data}{A data frame from \link{WNBA_stats}. Defaults to \link{WNBA_stats}.}
 }
 \value{
-A data frame with four columns:
+A data frame with one row and five columns:
 \itemize{
-\item team: The team name
+\item team_id: The franchise id number.
+\item team: The team's most recent name.
 \item avg_wins: The mean number of wins per regular season.
 \item avg_losses: The mean number of losses per regular season.
 \item avg_win_pct: The mean of the team's regular-season winning percentages.
 }
 }
 \description{
-Given a team name from the WNBA, the team_averages() function calls the
-stats data and returns the average wins, losses, and winning percentage in
-the regular season of each team.
+Given a franchise's team_id, \code{team_averages()} uses the \link{WNBA_stats} data
+and returns the team's average wins, losses, and winning percentage in the
+regular season.
 }
 \examples{
 team_averages(1)

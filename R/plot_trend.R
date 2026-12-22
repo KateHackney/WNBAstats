@@ -13,9 +13,16 @@
 #' @importFrom rlang .data
 #' @export
 plot_trend <- function(data = WNBAstats::WNBA_stats, x = "year", y) {
+  stopifnot(
+    "x must be a character string" = is.character(x),
+    "y must be a character string" = is.character(y)
+  )
+
   ggplot2::ggplot(data, ggplot2::aes(x = .data[[x]], y = .data[[y]])) +
     ggplot2::geom_line(color = "black", linewidth = 1.2) +
-    ggplot2::geom_point(color = "blue", fill = "green", shape = 21, size = 3.5) +
+    ggplot2::geom_point(
+      color = "blue", fill = "green", shape = 21, size = 3.5
+    ) +
     ggplot2::labs(x = x, y = y) +
     ggplot2::theme_minimal(base_size = 13)
 }

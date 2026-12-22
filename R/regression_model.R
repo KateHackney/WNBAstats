@@ -25,12 +25,17 @@
 #' summary(model)
 #'
 #' # Same model, comparing each team with itself over time
-#' model_team <- regression_model(panel_name, "efg_pct", "tov", "reb", team_effect = TRUE)
+#' model_team <- regression_model(panel_name, "efg_pct", "tov", "reb",
+#'                                team_effect = TRUE)
 #' summary(model_team)
 #' @export
-regression_model <- function(panel, ..., response = "win_pct", team_effect = FALSE) {
-
+regression_model <- function(panel, ..., response = "win_pct",
+                             team_effect = FALSE) {
   vars <- c(...)
+  stopifnot(
+    "each variable must be a character string" = is.character(vars),
+    "response must be a character string" = is.character(response)
+  )
 
   model_data <- as.data.frame(scale(panel[c(response, vars)]))
   formula_text <- paste(response, "~", paste(vars, collapse = " + "))

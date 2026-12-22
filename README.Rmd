@@ -16,9 +16,10 @@ knitr::opts_chunk$set(
 # WNBAstats
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/KateHackney/WNBAstats/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KateHackney/WNBAstats/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The purpose is to provide organized and neatly reported WNBA standings data across seasons (2010–2026), even with franchise relocations, expansion, and changing season lengths. The package also adds analytical tools like Pythagorean expectation and season-length-adjusted win percentage.
+WNBAstats provides organized WNBA team statistics across seasons (2001–2026), even with franchise relocations, expansion, and changing season lengths. The package also includes functions to filter seasons and franchises, summarize and plot team performance, and fit linear regression models.
 
 ## Installation
 
@@ -29,26 +30,67 @@ You can install the development version of WNBAstats from [GitHub](https://githu
 pak::pak("KateHackney/WNBAstats")
 ```
 
+## Data Overview
+
+The package includes one built-in dataset, `WNBA_stats`, which contains team-level WNBA regular season and playoff statistics from 2001 to 2026.
+
+* **Season types:** Includes both regular season (334 rows) and playoff (208 rows) entries, identified by `season_type` (`"Regular"` or `"Playoffs"`).
+* **Franchise tracking:** Covers 20 unique `team_id` values (1–20) across 25 team names. Each franchise keeps the same `team_id` through relocations and rebrands, making it easy to track team history and expansion over time.
+* **Key variable groups:**
+  * **Identifiers & context:** `id`, `team`, `team_id`, `conf`, `year`, `season_type`, `season_length`, `conf_rank`, `made_playoffs`, `champion`
+  * **Record & scoring:** `gp`, `w`, `l`, `win_pct`, `min`, `pts`, `opp_pts`, `plus_minus`
+  * **Shooting & efficiency:** `fgm`, `fga`, `fg_pct`, `fg3m`, `fg3a`, `fg3_pct`, `ftm`, `fta`, `ft_pct`, `efg_pct`, `ts_pct`
+  * **Rebounding, playmaking & defense:** `oreb`, `dreb`, `reb`, `ast`, `tov`, `stl`, `blk`, `blka`, `pf`, `pfd`
+
+You can inspect the dataset directly after loading the package:
+
+```{r data-preview}
+library(WNBAstats)
+dim(WNBA_stats)
+head(WNBA_stats)
+```
+
+## Key Functions
+
+The package provides functions organized into three main workflows:
+
+### Data & Filtering
+* `season_filter(year, season_type = "Regular")`: Returns team statistics for a single season (`"Regular"` or `"Playoffs"`).
+* `franchise_filter(team_id, season_type = "Regular")`: Returns every season of statistics for a single franchise using its persistent `team_id`.
+* `panel(seasons = 2001:2026)`: Combines regular season and playoff results into a single team-season panel (one row per team per season), adding `po_w` and `po_l` for playoff wins and losses.
+
+### Statistical Modeling & Summaries
+* `team_averages(team_id, data = WNBAstats::WNBA_stats)`: Computes a team's average regular-season wins, losses, and winning percentage.
+* `regression_model(panel, ..., response = "win_pct", team_effect = FALSE)`: Fits a multiple linear regression model on standardized team-season variables, with an optional franchise fixed effect.
+
+### Visualization
+* `plot_trend(data = WNBA_stats, x = "year", y)`: Draws a `ggplot2` line plot of a team statistic over time.
+* `plot_dot(data, x, y)`: Creates a `ggplot2` dot plot to compare teams against a chosen statistic (such as `win_pct`).
+
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+Here is a quick workflow to filter a franchise's history, check its average performance, and visualize its scoring trend:
 
 ```{r example}
 library(WNBAstats)
+
+# 1. Get regular season data for franchise 1 (Atlanta Dream)
+dream <- franchise_filter(1, season_type = "Regular")
+
+# 2. Check average wins, losses, and win percentage
+team_averages(1)
+
+# 3. Plot points per game over time
+plot_trend(dream, x = "year", y = "pts")
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+For more detailed guides and examples for every function (including `season_filter()`, `panel()`, `regression_model()`, and `plot_dot()`), see the package vignettes with `browseVignettes("WNBAstats")`.
 
-```{r cars}
-summary(cars)
-```
+## Data Sources
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+The `WNBA_stats` dataset was compiled from two official WNBA sources:
 
-You can also embed plots, for example:
+* **Season standings:** [WNBA Official Standings](https://www.wnba.com/standings)
+* **Team statistics:** [WNBA Official Team Stats](https://stats.wnba.com/teams/)
 
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
-
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+The dataset covers the 2001–2026 regular seasons and playoffs, and was last updated in December 2026. 

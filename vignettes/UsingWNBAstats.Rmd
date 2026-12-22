@@ -1,0 +1,179 @@
+---
+title: "Using the WNBAstats package"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using the WNBAstats package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4,
+  out.width = "80%"
+)
+```
+
+## Case study: how did the Las Vegas Aces become champions?
+
+In 2017 the San Antonio Stars won 8 of their 34 games. The team then moved to Las Vegas and became the Aces, and by 2025 it had won three championships. This case study uses WNBAstats to ask two questions:
+
+1. When did the franchise turn around?
+2. Which parts of its game changed the most, and do those things usually go with winning?
+
+```{r setup, message = FALSE, warning = FALSE}
+library(WNBAstats)
+library(dplyr)
+```
+
+## Step 1: Find the franchise
+
+Every team in `WNBA_stats` has a `team_id` that stays the same when the team moves or changes its name. We can look up the id for the Aces and then see every name that goes with it.
+
+```{r}
+WNBA_stats |>
+  filter(team == "Las Vegas Aces") |>
+  distinct(team_id)
+
+WNBA_stats |>
+  filter(team_id == 10) |>
+  group_by(team) |>
+  summarise(first_year = min(year), last_year = max(year)) |>
+  arrange(first_year)
+```
+
+The Aces are franchise 10. In this data they start as the Utah Starzz, become the San Antonio Stars in 2003, and move to Las Vegas in 2018. Searching for "Las Vegas Aces" alone would miss the first 17 seasons.
+
+## Step 2: See when the team turned around
+
+`franchise_filter()` returns all of the franchise's regular seasons under its three names, and `plot_trend()` draws one statistic over time.
+
+```{r}
+aces <- franchise_filter(10)
+
+plot_trend(aces, y = "win_pct")
+```
+
+The franchise had winning seasons before, including 2008, but it won less than a quarter of its games in 2015, 2016 and 2017. Its winning percentage then rose in each of its first three seasons in Las Vegas, and it has stayed above 0.600 since 2019.
+
+`team_averages()` puts numbers on the change. Its `data` argument lets us average the seasons before and after the move separately.
+
+```{r}
+before_move <- filter(WNBA_stats, year < 2018)
+after_move <- filter(WNBA_stats, year >= 2018)
+
+team_averages(10, data = before_move)
+team_averages(10, data = after_move)
+```
+
+The average winning percentage went from 0.425 to 0.694. Seasons have also become longer, from 32 games in 2001 to 44 in 2026, so winning percentage is a fairer comparison than wins.
+
+The playoffs show the same pattern. Setting `season_type` to "Playoffs" keeps only the years the team qualified.
+
+```{r}
+franchise_filter(10, "Playoffs") |>
+  select(year, team, w, l, champion)
+```
+
+All three championships (2022, 2023 and 2025) came after the move.
+
+## Step 3: Compare the team with the league
+
+Next we compare 2017, the last season in San Antonio, with 2023, the best regular season in the franchise's history (34 wins and 6 losses). We look at three statistics:
+
+* `efg_pct`: effective field goal percentage, which gives extra credit for three-pointers
+* `tov`: turnovers per game
+* `reb`: rebounds per game
+
+The whole league changes over time, so we also need the league average for each year. `season_filter()` returns every team in one season.
+
+```{r}
+season_2017 <- season_filter(2017)
+season_2023 <- season_filter(2023)
+
+aces |>
+  filter(year %in% c(2017, 2023)) |>
+  select(year, team, win_pct, efg_pct, tov, reb)
+
+bind_rows(season_2017, season_2023) |>
+  group_by(year) |>
+  summarise(across(c(efg_pct, tov, reb), mean))
+```
+
+In 2017 the Stars shot worse than the league average (46.5 vs. 48.5) and turned the ball over about 2.5 more times per game. By 2023 the Aces were well above average in shooting (55.3 vs. 49.7) and had about 2.4 fewer turnovers per game. Rebounding stayed close to average in both years, so it is not where the change came from.
+
+`plot_dot()` shows where the Aces stood among all the teams in 2023.
+
+```{r}
+plot_dot(season_2023, x = team, y = efg_pct)
+```
+
+The Aces had the highest effective field goal percentage in the league. Sorting by turnovers shows an even bigger swing: the team had the most turnovers in 2017 and the fewest in 2023.
+
+```{r}
+season_2017 |>
+  select(team, tov) |>
+  arrange(desc(tov)) |>
+  head(3)
+
+season_2023 |>
+  select(team, tov) |>
+  arrange(tov) |>
+  head(3)
+```
+
+## Step 4: Check what goes with winning
+
+The Aces improved their shooting and turnovers, but do those things go with winning across the league? `panel()` builds a data set with one row per team per season, and `regression_model()` fits a multiple regression on it.
+
+```{r}
+wnba_panel <- panel()
+
+model <- regression_model(wnba_panel, "efg_pct", "tov", "reb")
+summary(model)
+```
+
+All the variables are standardized, so the coefficients can be compared with each other. Holding the other two statistics constant:
+
+* Teams with a one standard deviation higher `efg_pct` have a winning percentage about 0.41 standard deviations higher, on average.
+* Teams with one standard deviation more rebounds have a winning percentage about 0.24 standard deviations higher.
+* Teams with one standard deviation more turnovers have a winning percentage about 0.20 standard deviations lower.
+
+All three have small p-values. Shooting has the strongest relationship with winning, and shooting and turnovers are the two areas where the Aces improved. The R-squared is 0.35, so these three statistics explain about 35% of the variation in winning percentage.
+
+Some franchises are better than others for reasons that are not in the model. Setting `team_effect = TRUE` gives each franchise its own baseline, so teams are compared with themselves over time.
+
+```{r}
+model_team <- regression_model(
+  wnba_panel, "efg_pct", "tov", "reb",
+  team_effect = TRUE
+)
+
+coef(model)[c("efg_pct", "tov", "reb")]
+coef(model_team)[c("efg_pct", "tov", "reb")]
+```
+
+The signs stay the same and shooting is still the strongest, so the result does not depend only on differences between franchises.
+
+Before trusting the model, we check its residuals.
+
+```{r}
+plot(model, which = 1)
+```
+
+The points are spread fairly evenly around zero with no strong curve or funnel shape, so the linearity and constant variance conditions look reasonable. The points are not fully independent, because the same teams appear year after year, so the p-values are approximate.
+
+## Conclusion
+
+The franchise turned around right after it moved to Las Vegas in 2018, and it won its first championship four years later. Between 2017 and 2023 it went from below average to the best shooting team in the league, and from the most turnovers to the fewest. Across all teams since 2001, better shooting and fewer turnovers both go with winning more.
+
+There are limits to what this shows:
+
+* The regression describes a relationship. It does not prove that better shooting caused the Aces to win, and it leaves out things like roster changes, coaching and defense.
+* League shooting has improved since 2001 while the average winning percentage always stays near 0.500, so comparing shooting across years can understate how much it matters within a season.
+* We chose 2017 and 2023 because they were a low point and a high point, so the change between them is larger than between two typical seasons.
+
+To study another franchise, change the `team_id` in Steps 2 and 3. The other vignettes describe each function in more detail, and `browseVignettes("WNBAstats")` lists them.
